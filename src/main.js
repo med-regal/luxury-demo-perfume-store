@@ -13,18 +13,8 @@ let filter = 'All', query = '', sort = 'featured', hero = products[0], api = nul
 const sz = (p, i) => p.sizeLabel?.[i] || p.size[i] + ' ml';
 const stars = (p) => `<span class="rate" aria-label="${p.rating} out of 5">★ ${p.rating.toFixed(1)} <small>(${p.reviews})</small></span>`;
 let gift = false, redeem = false;
-const bottle = (c, uid = '', shape = 'round') => { const id = 'l' + uid + c.slice(1);
-  const gr = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient></defs>`;
-  const lab = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f1e6d3" opacity=".92"/><path d="M${x + 8} ${y + h * .35}h${w - 16}M${x + 8} ${y + h * .62}h${w * .5}" stroke="#120d0a" stroke-width="2"/>`;
-  const shine = (x, y, h) => `<rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="#fff" opacity=".25"/>`;
-  const S = {
-    round: `<rect x="38" y="6" width="44" height="40" rx="22" fill="#c9a45a"/><rect x="50" y="46" width="20" height="12" fill="#a8873f"/><rect x="16" y="58" width="88" height="132" rx="44" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="24" y="78" width="72" height="104" rx="36" fill="url(#${id})"/>${lab(38, 112, 44, 38)}${shine(30, 70, 100)}`,
-    tall: `<rect x="44" y="2" width="32" height="46" rx="3" fill="#1a1a1d" stroke="#c9a45a"/><rect x="52" y="48" width="16" height="10" fill="#a8873f"/><rect x="30" y="58" width="60" height="134" rx="8" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="35" y="74" width="50" height="112" rx="5" fill="url(#${id})"/>${lab(40, 106, 40, 44)}${shine(38, 66, 112)}`,
-    square: `<rect x="34" y="10" width="52" height="38" fill="#c9a45a"/><rect x="50" y="48" width="20" height="10" fill="#a8873f"/><rect x="12" y="58" width="96" height="132" rx="6" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="18" y="72" width="84" height="112" rx="3" fill="url(#${id})"/>${lab(34, 108, 52, 40)}${shine(24, 66, 112)}`,
-    flask: `<circle cx="60" cy="22" r="17" fill="#c9a45a"/><rect x="52" y="38" width="16" height="22" fill="#a8873f"/><path d="M28 192c-14 0-18-14-14-36l18-60c3-10 9-36 28-36s25 26 28 36l18 60c4 22 0 36-14 36z" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><path d="M32 186c-8 0-10-10-8-26l14-50c3-10 8-26 22-26s19 16 22 26l14 50c2 16 0 26-8 26z" fill="url(#${id})"/>${lab(40, 122, 40, 36)}`,
-    set: `<g transform="translate(0 40)"><rect x="6" y="30" width="108" height="120" fill="#2a1b10" stroke="#c9a45a"/><g>${[0, 1, 2, 3, 4].map((i) => `<rect x="${14 + i * 20}" y="${50 + (i % 2) * 8}" width="14" height="60" rx="3" fill="${['#b4651f', '#5a2a12', '#d08a2c', '#c4637a', '#6fb6c9'][i]}"/><rect x="${16 + i * 20}" y="${44 + (i % 2) * 8}" width="10" height="8" fill="#c9a45a"/>`).join('')}</g><path d="M30 130h60" stroke="#c9a45a"/><text x="60" y="144" fill="#c9a45a" font-size="8" text-anchor="middle" letter-spacing="2">DISCOVERY</text></g>`,
-  };
-  return `<svg viewBox="0 0 120 200" aria-hidden="true">${gr}${S[shape] || S.round}</svg>`; };
+// No illustrations: until real product photography is supplied, cards show a typographic tile (colour = scent family).
+const bottle = (c, uid = '', shape = 'round') => `<div class="tile" style="--c:${c}" aria-hidden="true"><i></i><b>N&amp;A</b><small>Extrait de parfum</small></div>`;
 
 // ---------- Hero ----------
 const stage = $('#stage'), poster = $('#poster'), canvas = $('#gl');
