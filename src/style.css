@@ -74,3 +74,9 @@ dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);paddi
 .nfoot{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.nfoot .btn{padding:.6rem 1rem}
 #toasts{position:fixed;left:1rem;bottom:1rem;z-index:50;display:grid;gap:.6rem}.toast{background:var(--bg2);border:1px solid var(--amber);padding:.9rem 1.2rem;display:grid;max-width:320px;box-shadow:0 14px 40px #000a;animation:tin .4s cubic-bezier(.2,.7,.2,1)}.toast b{color:var(--amber)}.toast span{font-size:.88rem;color:#cbbda8}.toast.out{opacity:0;transform:translateY(10px);transition:all .5s}
 @keyframes tin{from{opacity:0;transform:translateY(14px)}}
+.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:-1rem 0 2rem}.tools input{flex:1;min-width:220px;max-width:420px}.tools select{min-width:180px}
+.card .pic{position:relative}.tagb{position:absolute;left:.8rem;top:.8rem;background:var(--amber);color:#1a1008;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.3rem .6rem;font-weight:600;z-index:1}
+.press{display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:1.6rem 1rem;color:#6b5d4d;font-family:var(--serif);font-size:1.2rem;letter-spacing:.22em;border-bottom:1px solid var(--line)}
+.perks{color:var(--amber);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:1.5rem 0 0}
+.hero{position:relative}.hero::after{content:"";position:absolute;right:12%;top:30%;width:320px;height:320px;background:radial-gradient(circle,#d19a4a33,transparent 65%);filter:blur(10px);animation:glow 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{to{transform:scale(1.25);opacity:.6}}

@@ -8,19 +8,27 @@ const $ = (s) => document.querySelector(s);
 const usd = (n) => '$' + n.toLocaleString('en-US');
 const KEY = 'noirambre.cart';
 let cart = JSON.parse(localStorage.getItem(KEY) || '[]'); // [{id,si,q}]
-let filter = 'All', hero = products[0], api = null, loading = null;
+let filter = 'All', query = '', sort = 'featured', hero = products[0], api = null, loading = null;
 
 const sz = (p, i) => p.sizeLabel?.[i] || p.size[i] + ' ml';
 const stars = (p) => `<span class="rate" aria-label="${p.rating} out of 5">★ ${p.rating.toFixed(1)} <small>(${p.reviews})</small></span>`;
 let gift = false, redeem = false;
-const bottle = (c, uid = '') => `<svg viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="l${uid}${c.slice(1)}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient></defs>
-<rect x="38" y="6" width="44" height="40" rx="4" fill="#c9a45a"/><rect x="50" y="46" width="20" height="12" fill="#a8873f"/>
-<rect x="16" y="58" width="88" height="132" rx="14" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="22" y="76" width="76" height="108" rx="10" fill="url(#l${uid}${c.slice(1)})"/>
-<rect x="36" y="104" width="48" height="42" fill="#f1e6d3" opacity=".92"/><path d="M44 118h32M44 128h22" stroke="#120d0a" stroke-width="2"/><rect x="26" y="64" width="6" height="116" rx="3" fill="#fff" opacity=".25"/></svg>`;
+const bottle = (c, uid = '', shape = 'round') => { const id = 'l' + uid + c.slice(1);
+  const gr = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient></defs>`;
+  const lab = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#f1e6d3" opacity=".92"/><path d="M${x + 8} ${y + h * .35}h${w - 16}M${x + 8} ${y + h * .62}h${w * .5}" stroke="#120d0a" stroke-width="2"/>`;
+  const shine = (x, y, h) => `<rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="#fff" opacity=".25"/>`;
+  const S = {
+    round: `<rect x="38" y="6" width="44" height="40" rx="22" fill="#c9a45a"/><rect x="50" y="46" width="20" height="12" fill="#a8873f"/><rect x="16" y="58" width="88" height="132" rx="44" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="24" y="78" width="72" height="104" rx="36" fill="url(#${id})"/>${lab(38, 112, 44, 38)}${shine(30, 70, 100)}`,
+    tall: `<rect x="44" y="2" width="32" height="46" rx="3" fill="#1a1a1d" stroke="#c9a45a"/><rect x="52" y="48" width="16" height="10" fill="#a8873f"/><rect x="30" y="58" width="60" height="134" rx="8" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="35" y="74" width="50" height="112" rx="5" fill="url(#${id})"/>${lab(40, 106, 40, 44)}${shine(38, 66, 112)}`,
+    square: `<rect x="34" y="10" width="52" height="38" fill="#c9a45a"/><rect x="50" y="48" width="20" height="10" fill="#a8873f"/><rect x="12" y="58" width="96" height="132" rx="6" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><rect x="18" y="72" width="84" height="112" rx="3" fill="url(#${id})"/>${lab(34, 108, 52, 40)}${shine(24, 66, 112)}`,
+    flask: `<circle cx="60" cy="22" r="17" fill="#c9a45a"/><rect x="52" y="38" width="16" height="22" fill="#a8873f"/><path d="M28 192c-14 0-18-14-14-36l18-60c3-10 9-36 28-36s25 26 28 36l18 60c4 22 0 36-14 36z" fill="#f4efe8" fill-opacity=".14" stroke="#f4efe8" stroke-opacity=".5"/><path d="M32 186c-8 0-10-10-8-26l14-50c3-10 8-26 22-26s19 16 22 26l14 50c2 16 0 26-8 26z" fill="url(#${id})"/>${lab(40, 122, 40, 36)}`,
+    set: `<g transform="translate(0 40)"><rect x="6" y="30" width="108" height="120" fill="#2a1b10" stroke="#c9a45a"/><g>${[0, 1, 2, 3, 4].map((i) => `<rect x="${14 + i * 20}" y="${50 + (i % 2) * 8}" width="14" height="60" rx="3" fill="${['#b4651f', '#5a2a12', '#d08a2c', '#c4637a', '#6fb6c9'][i]}"/><rect x="${16 + i * 20}" y="${44 + (i % 2) * 8}" width="10" height="8" fill="#c9a45a"/>`).join('')}</g><path d="M30 130h60" stroke="#c9a45a"/><text x="60" y="144" fill="#c9a45a" font-size="8" text-anchor="middle" letter-spacing="2">DISCOVERY</text></g>`,
+  };
+  return `<svg viewBox="0 0 120 200" aria-hidden="true">${gr}${S[shape] || S.round}</svg>`; };
 
 // ---------- Hero ----------
 const stage = $('#stage'), poster = $('#poster'), canvas = $('#gl');
-poster.innerHTML = bottle(hero.liquid, 'h'); $('#stageName').textContent = hero.name;
+poster.innerHTML = bottle(hero.liquid, 'h', hero.shape); $('#stageName').textContent = hero.name;
 const lowPower = () => matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData || (navigator.hardwareConcurrency || 4) < 3;
 function load3d() {
   return loading ||= import('./bottle3d.js').then(({ createBottle }) => {
@@ -31,7 +39,7 @@ new IntersectionObserver(([e]) => {
   if (e.isIntersecting) { if (!api && !lowPower()) (window.requestIdleCallback || setTimeout)(load3d); api?.start(); } else api?.stop();
 }, { threshold: 0.2 }).observe(stage);
 stage.addEventListener('click', load3d, { once: true });
-function setHero(p) { hero = p; poster.innerHTML = bottle(p.liquid, 'h'); $('#stageName').textContent = p.name; api?.setLiquid(p.liquid); }
+function setHero(p) { hero = p; poster.innerHTML = bottle(p.liquid, 'h', p.shape); $('#stageName').textContent = p.name; api?.setLiquid(p.liquid); }
 
 // ---------- Reveal ----------
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
@@ -41,10 +49,13 @@ const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el)
 $('#filters').innerHTML = filters.map((f, i) => `<button type="button" class="chip" data-f="${f}" aria-pressed="${i === 0}">${f}</button>`).join('');
 $('#filters').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (!b) return; filter = b.dataset.f; document.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', c === b)); render(); });
 function render() {
-  const list = products.filter((p) => filter === 'All' || p.tags.includes(filter));
-  $('#grid').innerHTML = list.map((p) => `<article class="card reveal" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name}, view details"><div class="pic">${bottle(p.liquid, p.id)}</div>
+  let list = products.filter((p) => (filter === 'All' || p.tags.includes(filter)) && (!query || (p.name + p.brand + p.top + p.heart + p.base).toLowerCase().includes(query)));
+  if (sort === 'low') list = [...list].sort((a, b) => a.price[0] - b.price[0]); if (sort === 'high') list = [...list].sort((a, b) => b.price[0] - a.price[0]); if (sort === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
+  $('#shopCount').textContent = list.length + ' fragrance' + (list.length === 1 ? '' : 's');
+  $('#grid').innerHTML = (list.length ? list : []).map((p) => `<article class="card reveal" data-id="${p.id}" tabindex="0" role="button" aria-label="${p.name}, view details"><div class="pic">${p.badge ? `<span class="tagb">${p.badge}</span>` : ''}${bottle(p.liquid, p.id, p.shape)}</div>
     <div class="body"><div class="brandline">${p.brand} · ${p.tags.join(' / ')}</div><h3>${p.name}</h3>${stars(p)}<p class="notes">${p.top.split(',')[0]} · ${p.heart.split(',')[0]} · ${p.base.split(',')[0]}</p>
     <div class="row"><b>from ${usd(p.price[0])}</b><button class="add" type="button" data-add="${p.id}" aria-label="Add ${p.name} to bag">+</button></div></div></article>`).join('');
+  if (!list.length) $('#grid').innerHTML = '<p class="muted">No fragrance matches — try another note.</p>';
   observe();
 }
 render();
@@ -58,7 +69,7 @@ $('#grid').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.targe
 const pdp = $('#pdp');
 function openPdp(p) {
   let si = 0; setHero(p);
-  const draw = () => { $('#pdpBody').innerHTML = `<div class="pdp"><button type="button" class="x" id="pClose" aria-label="Close" style="position:absolute;right:.8rem;top:.4rem">×</button><div class="pic">${bottle(p.liquid, 'd')}</div>
+  const draw = () => { $('#pdpBody').innerHTML = `<div class="pdp"><button type="button" class="x" id="pClose" aria-label="Close" style="position:absolute;right:.8rem;top:.4rem">×</button><div class="pic">${bottle(p.liquid, 'd', p.shape)}</div>
     <div class="info2"><div class="brandline">${p.brand}</div><h3>${p.name}</h3>${stars(p)}<p class="muted">${p.tags.slice(0, 3).join(' · ')} · Extrait de parfum</p>
     <dl class="pyr"><div><dt>Top</dt><dd>${p.top}</dd></div><div><dt>Heart</dt><dd>${p.heart}</dd></div><div><dt>Base</dt><dd>${p.base}</dd></div></dl>
     <div class="sizes" role="group" aria-label="Size">${p.size.map((s, i) => `<button type="button" data-s="${i}" aria-pressed="${i === si}">${sz(p, i)}</button>`).join('')}</div>
@@ -82,7 +93,7 @@ function openDrawer(view = 'cart') { drawer.hidden = scrim.hidden = false; drawV
 const closeDrawer = () => { drawer.hidden = scrim.hidden = true; };
 function drawView(view) {
   if (view === 'cart') {
-    dBody.innerHTML = cart.length ? cart.map((l, i) => { const p = products.find((x) => x.id === l.id); return `<div class="line">${bottle(p.liquid, 'c' + i)}<div><b>${p.name}</b><br><small>${sz(p, l.si)} · ${usd(p.price[l.si])}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Less">−</button>${l.q}<button data-q="${i}" data-d="1" aria-label="More">+</button></div></div><b>${usd(p.price[l.si] * l.q)}</b></div>`; }).join('')
+    dBody.innerHTML = cart.length ? cart.map((l, i) => { const p = products.find((x) => x.id === l.id); return `<div class="line">${bottle(p.liquid, 'c' + i, p.shape)}<div><b>${p.name}</b><br><small>${sz(p, l.si)} · ${usd(p.price[l.si])}</small><div class="qty"><button data-q="${i}" data-d="-1" aria-label="Less">−</button>${l.q}<button data-q="${i}" data-d="1" aria-label="More">+</button></div></div><b>${usd(p.price[l.si] * l.q)}</b></div>`; }).join('')
       + `<div class="ship"><div class="bar"><i style="width:${Math.min(100, subtotal() / FREE * 100)}%"></i></div><small>${subtotal() >= FREE ? 'You have free shipping' : usd(FREE - subtotal()) + ' away from free shipping'}</small></div><label class="check"><input type="checkbox" id="gift" ${gift ? 'checked' : ''}> Signature gift wrap + note (+$8)</label><div class="tot"><span>Total</span><span>${usd(total())}</span></div><button class="btn full" data-go="checkout" type="button">Checkout</button><p class="muted small">Complimentary sample with every order.</p>`
       : '<p class="muted">Your bag is empty.</p>';
   } else if (view === 'checkout') {
@@ -122,7 +133,7 @@ function quiz() {
     const strict = list.filter((p) => !mood || p.tags.includes(mood));
     list = strict.length ? strict : list;
     const p = list.sort((a, b) => b.rating - a.rating)[0] || products[0];
-    box.innerHTML = `<p class="eyebrow">Your match</p><div class="match">${bottle(p.liquid, 'q')}<div><h3>${p.name}</h3>${stars(p)}<p class="muted">${p.top} · ${p.heart} · ${p.base}</p><div class="cta"><button class="btn" type="button" data-view="${p.id}">View details</button><button class="btn ghost" type="button" data-again>Start over</button></div></div></div>`;
+    box.innerHTML = `<p class="eyebrow">Your match</p><div class="match">${bottle(p.liquid, 'q', p.shape)}<div><h3>${p.name}</h3>${stars(p)}<p class="muted">${p.top} · ${p.heart} · ${p.base}</p><div class="cta"><button class="btn" type="button" data-view="${p.id}">View details</button><button class="btn ghost" type="button" data-again>Start over</button></div></div></div>`;
   }
 }
 $('#quiz').addEventListener('click', (e) => {
@@ -160,3 +171,6 @@ $('#bellBtn').addEventListener('click', () => { nPanel.hidden = !nPanel.hidden; 
 $('#nClose').addEventListener('click', () => { nPanel.hidden = true; });
 $('#pushBtn').addEventListener('click', async (e) => { const r = await R.enablePush(); e.target.textContent = r === 'granted' ? 'Browser alerts on' : r === 'unsupported' ? 'Not supported here' : 'Alerts blocked'; });
 setTimeout(() => { if (!R.getMember() && !sessionStorage.getItem('na.promo')) { sessionStorage.setItem('na.promo', 1); R.toast('Join Atelier Rewards', 'Get 50 bonus points — tap the ★ in the header.'); } }, 6000);
+
+$('#q').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); render(); });
+$('#sort').addEventListener('change', (e) => { sort = e.target.value; render(); });
