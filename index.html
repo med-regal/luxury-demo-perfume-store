@@ -13,8 +13,8 @@
 <body>
 <header class="nav">
   <a class="brand" href="#top">NOIR <i>&amp;</i> AMBRE</a>
-  <nav aria-label="Primary"><a href="#shop">Collection</a><a href="#craft">Savoir-faire</a><a href="#contact">Contact</a></nav>
-  <button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">Cart <span id="cartN">0</span></button>
+  <nav aria-label="Primary"><a href="#shop">Collection</a><a href="#rewards">Rewards</a><a href="#craft">Savoir-faire</a><a href="#contact">Contact</a></nav>
+  <div class="navr"><button class="iconbtn" id="rewBtn" type="button" aria-label="Rewards">★ <span id="ptsN">Join</span></button><button class="iconbtn" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false">🔔<i id="bellN" hidden>0</i></button><button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">Cart <span id="cartN">0</span></button></div>
 </header>
 <main id="top">
 <section class="hero">
@@ -38,12 +38,30 @@
   <div class="grid" id="grid"></div>
 </section>
 
+<section class="section" id="rewards">
+  <div class="rewards">
+    <div class="reveal"><p class="eyebrow">Atelier Rewards</p><h2>Every bottle <em>earns</em> you more.</h2>
+      <p class="lede">Join in 15 seconds with just your first name and phone — no app, no card. Earn 1 point per $1 (double on weekends) and unlock rewards.</p>
+      <ul class="tiers" id="tiers"></ul></div>
+    <div class="card-wrap reveal" id="cardWrap"></div>
+  </div>
+</section>
+<section class="section dark" id="finder">
+  <div class="section-head reveal"><p class="eyebrow">Scent finder</p><h2>Not sure where to <em>begin?</em></h2><p class="lede">Three questions. One fragrance made for you.</p></div>
+  <div class="quiz reveal" id="quiz" aria-live="polite"></div>
+</section>
 <section class="section split" id="craft">
   <div class="reveal"><p class="eyebrow">Savoir-faire</p><h2>Time is the <em>rarest</em> ingredient.</h2></div>
   <div class="reveal"><p class="lede">Every extrait macerates for ninety days in oak, then rests in glass for thirty more. No shortcuts, no fillers — twenty-eight percent oil concentration, hand-poured and numbered.</p>
     <ul class="stats"><li><b>28%</b>perfume oil</li><li><b>120</b>days from blend to bottle</li><li><b>0</b>shortcuts</li></ul></div>
 </section>
 
+<section class="section" id="faq"><div class="section-head reveal"><p class="eyebrow">Good to know</p><h2>Shipping &amp; care</h2></div><div class="faq reveal">
+<details><summary>How fast do you ship?</summary><p>Orders leave our atelier within 48 hours. Morocco 2–3 days, Europe 4–6 days.</p></details>
+<details><summary>Is shipping free?</summary><p>Free shipping over $150. A complimentary sample is added to every order.</p></details>
+<details><summary>Can I return a fragrance?</summary><p>Unopened bottles can be returned within 30 days. Try the Discovery Set first — its price is credited against your first full bottle.</p></details>
+<details><summary>Are your perfumes authentic and long-lasting?</summary><p>All fragrances are made in our atelier at 28% oil concentration — 8 to 12 hours on skin.</p></details>
+<details><summary>Do you offer gift wrapping?</summary><p>Yes — a signature box, wax seal and handwritten note, for $8 at checkout.</p></details></div></section>
 <section class="section" id="contact">
   <div class="contact">
     <div class="reveal"><p class="eyebrow">Atelier</p><h2>Find your signature.</h2><p class="lede">Book a private consultation or ask us anything.</p><ul class="info"><li>+212 5 35 00 00 00</li><li>atelier@noirambre.example</li><li>Médina de Fès el-Bali</li></ul></div>
@@ -51,8 +69,11 @@
   </div>
 </section>
 </main>
+<form class="news" id="news"><label for="nl">Join the atelier — 10% off your first order</label><div><input id="nl" type="email" placeholder="Your email" required autocomplete="email"><button class="btn" type="submit">Subscribe</button></div><p class="ok" id="nlOk" hidden>Merci — your code: BIENVENUE10</p></form>
 <footer class="footer"><div class="brand">NOIR <i>&amp;</i> AMBRE</div><div class="small muted">© 2026 Demo store · Fictional brand · <a href="#top">Top</a></div></footer>
 
+<div class="notifs" id="notifs" hidden role="dialog" aria-label="Notifications"><div class="dhead"><h3>Notifications</h3><button type="button" class="x" id="nClose" aria-label="Close">×</button></div><div id="nList"></div><div class="nfoot"><button class="btn btn-sm ghost" type="button" id="pushBtn">Enable browser alerts</button><a class="btn btn-sm ghost" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/212500000000?text=Hello%2C%20please%20send%20me%20Noir%20%26%20Ambre%20offers%20on%20WhatsApp">Offers on WhatsApp</a></div></div>
+<dialog id="join"><form id="joinForm" class="form" style="padding:2rem"><button type="button" class="x" id="jClose" aria-label="Close" style="position:absolute;right:.8rem;top:.4rem">×</button><h3 style="font-size:2.2rem">Join Atelier Rewards</h3><p class="muted">50 bonus points the moment you join.</p><label>First name<input name="n" required autocomplete="given-name"></label><label>Phone<input name="p" type="tel" required autocomplete="tel" placeholder="+212 6…"></label><button class="btn full" type="submit">Create my card</button></form></dialog>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Shopping cart" hidden><div class="dhead"><h3>Your bag</h3><button type="button" class="x" id="dClose" aria-label="Close">×</button></div><div id="dBody"></div></aside>
 <dialog id="pdp"><div id="pdpBody"></div></dialog>
