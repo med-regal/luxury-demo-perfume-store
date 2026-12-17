@@ -3,42 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NOIR &amp; AMBRE — Maison de Parfums</title>
+<title>PARFUMERIE MAROC — Maison de Parfums</title>
 <meta name="description" content="Rare fragrances, oud and niche perfumery. Free sample with every order.">
 <meta name="theme-color" content="#120d0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>html{color:#f1e6d3;background:#120d0a}body{margin:0}</style>
-  <script type="module" crossorigin src="/assets/index-CNtzvx4o.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Dz2bPn3v.css">
+<style>html{color:#f1e6d3;background:#120d0a}body{margin:0}</style>
+  <script type="module" crossorigin src="/assets/index-DAUfB7bU.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-lsMHoef8.css">
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="#top">NOIR <i>&amp;</i> AMBRE</a>
-  <nav aria-label="Primary"><a href="#shop">Collection</a><a href="#rewards">Rewards</a><a href="#craft">Savoir-faire</a><a href="#contact">Contact</a></nav>
+  <a class="brand" href="#top">PARFUMERIE <i>MAROC</i></a>
+  <nav aria-label="Primary"><a href="#shop">Collection</a><a href="#rewards">Rewards</a><a href="#contact">Contact</a></nav>
   <div class="navr"><button class="iconbtn" id="rewBtn" type="button" aria-label="Rewards">★ <span id="ptsN">Join</span></button><button class="iconbtn" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false">🔔<i id="bellN" hidden>0</i></button><button class="cartbtn" id="cartBtn" type="button" aria-label="Open cart">Cart <span id="cartN">0</span></button></div>
 </header>
 <main id="top">
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Maison de parfums · Fès</p>
-    <h1>Wear the <em>unforgettable.</em></h1>
-    <p class="lede">Small-batch extraits, aged oud and rare florals — composed slowly, worn briefly, remembered always.</p>
-    <p class="perks">Free sample with every order · Free shipping over $150 · 30-day returns</p>
-    <div class="cta"><a class="btn" href="#shop">Shop the collection</a><a class="btn ghost" href="#craft">Our craft</a></div>
+    <p class="eyebrow">Perfumery · Morocco</p>
+    <h1>Original perfumes, <em>delivered across Morocco.</em></h1>
+    <p class="lede">From Arabian houses to designer classics, oud attars and bakhour — selected for the Moroccan market, priced in dirhams.</p>
+    <div class="cta"><a class="btn" href="#shop">View the collection</a><a class="btn ghost" href="#rewards">Rewards</a></div>
   </div>
-  <div class="stage" id="stage" aria-label="3D perfume bottle">
-    <div class="poster" id="poster"></div><canvas id="gl" hidden></canvas>
-    <div class="stage-name" id="stageName"></div>
-  </div>
+  <div class="heroside"><ul><li><b>Cash on delivery</b><span>across Morocco</span></li><li><b>Authenticity guaranteed</b><span>100% original perfumes</span></li><li><b>Free sample</b><span>with every order</span></li><li><b>Free delivery</b><span>over 500 MAD</span></li></ul></div>
 </section>
 
-<section class="marquee" aria-hidden="true"><div><span>OUD · AMBER · VETIVER · BERGAMOT · SAFFRON · ROSE · MUSK ·</span><span>OUD · AMBER · VETIVER · BERGAMOT · SAFFRON · ROSE · MUSK ·</span></div></section>
 
-<ul class="press" aria-label="As featured in"><li>VOGUE ARABIA</li><li>ELLE MAROC</li><li>GQ</li><li>TATLER</li><li>L'OFFICIEL</li></ul>
 <section class="section" id="shop">
-  <div class="section-head reveal"><p class="eyebrow">The collection</p><h2>Eight signatures.</h2></div>
+  <div class="section-head reveal"><p class="eyebrow">The collection</p><h2>Our perfumes.</h2></div>
   <div class="filters reveal" id="filters" role="group" aria-label="Filter fragrances"></div>
-  <div class="tools reveal"><input id="q" type="search" placeholder="Search a note — oud, rose, vetiver…" aria-label="Search fragrances"><select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><span class="muted small" id="shopCount" aria-live="polite"></span></div>
+  <div class="tools reveal"><input id="q" type="search" placeholder="Search a brand or note — oud, vanilla, Lattafa…" aria-label="Search fragrances"><select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><span class="muted small" id="shopCount" aria-live="polite"></span></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -50,22 +44,13 @@
     <div class="card-wrap reveal" id="cardWrap"></div>
   </div>
 </section>
-<section class="section dark" id="finder">
-  <div class="section-head reveal"><p class="eyebrow">Scent finder</p><h2>Not sure where to <em>begin?</em></h2><p class="lede">Three questions. One fragrance made for you.</p></div>
-  <div class="quiz reveal" id="quiz" aria-live="polite"></div>
-</section>
-<section class="section split" id="craft">
-  <div class="reveal"><p class="eyebrow">Savoir-faire</p><h2>Time is the <em>rarest</em> ingredient.</h2></div>
-  <div class="reveal"><p class="lede">Every extrait macerates for ninety days in oak, then rests in glass for thirty more. No shortcuts, no fillers — twenty-eight percent oil concentration, hand-poured and numbered.</p>
-    <ul class="stats"><li><b>28%</b>perfume oil</li><li><b>120</b>days from blend to bottle</li><li><b>0</b>shortcuts</li></ul></div>
-</section>
 
-<section class="section" id="faq"><div class="section-head reveal"><p class="eyebrow">Good to know</p><h2>Shipping &amp; care</h2></div><div class="faq reveal">
-<details><summary>How fast do you ship?</summary><p>Orders leave our atelier within 48 hours. Morocco 2–3 days, Europe 4–6 days.</p></details>
-<details><summary>Is shipping free?</summary><p>Free shipping over $150. A complimentary sample is added to every order.</p></details>
-<details><summary>Can I return a fragrance?</summary><p>Unopened bottles can be returned within 30 days. Try the Discovery Set first — its price is credited against your first full bottle.</p></details>
-<details><summary>Are your perfumes authentic and long-lasting?</summary><p>All fragrances are made in our atelier at 28% oil concentration — 8 to 12 hours on skin.</p></details>
-<details><summary>Do you offer gift wrapping?</summary><p>Yes — a signature box, wax seal and handwritten note, for $8 at checkout.</p></details></div></section>
+<section class="section" id="faq"><div class="section-head reveal"><p class="eyebrow">Good to know</p><h2>Delivery &amp; authenticity</h2></div><div class="faq reveal">
+<details><summary>Are the perfumes original?</summary><p>Yes — every bottle is sealed and original. Designer and Arabian houses are sourced from authorised distribution.</p></details>
+<details><summary>Do you deliver across Morocco?</summary><p>Yes, to all major cities in 24–72 h. Delivery is free over 500 MAD.</p></details>
+<details><summary>Can I pay on delivery?</summary><p>Cash on delivery is available across Morocco.</p></details>
+<details><summary>What are the rewards?</summary><p>Join with your first name and phone. You earn 1 point per 10 MAD (double on weekends) and unlock a free sample set at 100 points, 100 MAD off at 250 and a free 50 ml bottle at 500.</p></details>
+<details><summary>Can I return a perfume?</summary><p>Unopened bottles can be returned within 7 days.</p></details></div></section>
 <section class="section" id="contact">
   <div class="contact">
     <div class="reveal"><p class="eyebrow">Atelier</p><h2>Find your signature.</h2><p class="lede">Book a private consultation or ask us anything.</p><ul class="info"><li>+212 5 35 00 00 00</li><li>atelier@noirambre.example</li><li>Médina de Fès el-Bali</li></ul></div>
@@ -73,8 +58,7 @@
   </div>
 </section>
 </main>
-<form class="news" id="news"><label for="nl">Join the atelier — 10% off your first order</label><div><input id="nl" type="email" placeholder="Your email" required autocomplete="email"><button class="btn" type="submit">Subscribe</button></div><p class="ok" id="nlOk" hidden>Merci — your code: BIENVENUE10</p></form>
-<footer class="footer"><div class="brand">NOIR <i>&amp;</i> AMBRE</div><div class="small muted">© 2026 Demo store · Fictional brand · <a href="#top">Top</a></div></footer>
+<footer class="footer"><div class="brand">PARFUMERIE <i>MAROC</i></div><div class="small muted">© 2026 Demo store · Fictional brand · <a href="#top">Top</a></div></footer>
 
 <div class="notifs" id="notifs" hidden role="dialog" aria-label="Notifications"><div class="dhead"><h3>Notifications</h3><button type="button" class="x" id="nClose" aria-label="Close">×</button></div><div id="nList"></div><div class="nfoot"><button class="btn btn-sm ghost" type="button" id="pushBtn">Enable browser alerts</button><a class="btn btn-sm ghost" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/212500000000?text=Hello%2C%20please%20send%20me%20Noir%20%26%20Ambre%20offers%20on%20WhatsApp">Offers on WhatsApp</a></div></div>
 <dialog id="join"><form id="joinForm" class="form" style="padding:2rem"><button type="button" class="x" id="jClose" aria-label="Close" style="position:absolute;right:.8rem;top:.4rem">×</button><h3 style="font-size:2.2rem">Join Atelier Rewards</h3><p class="muted">50 bonus points the moment you join.</p><label>First name<input name="n" required autocomplete="given-name"></label><label>Phone<input name="p" type="tel" required autocomplete="tel" placeholder="+212 6…"></label><button class="btn full" type="submit">Create my card</button></form></dialog>

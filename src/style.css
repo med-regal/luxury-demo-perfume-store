@@ -82,7 +82,11 @@ dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);paddi
 @keyframes glow{to{transform:scale(1.25);opacity:.6}}
 .tile{position:relative;width:78%;aspect-ratio:4/5;display:grid;place-items:center;align-content:center;gap:.4rem;overflow:hidden;border:1px solid #d19a4a55;background:linear-gradient(180deg,#1a120c,#0d0907)}
 .tile i{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,var(--c),transparent);opacity:.75}
-.tile b{position:relative;font-family:var(--serif);font-weight:500;font-size:2.2rem;letter-spacing:.2em;color:var(--ink)}.tile small{position:relative;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+.tile b{position:relative;font-family:var(--serif);font-weight:500;font-size:1.5rem;letter-spacing:.12em;text-align:center;padding:0 .6rem;text-transform:uppercase;color:var(--ink)}.tile small{position:relative;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
 .card .pic svg,.line svg,.match svg{display:none}
 .line .tile{width:56px;aspect-ratio:1}.line .tile b{font-size:.8rem}.line .tile small{display:none}
 .match .tile{width:160px}.poster .tile{width:60%}.pdp .pic .tile{width:60%}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.8rem)}
+.heroside ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.heroside li{background:var(--bg2);padding:1.4rem;display:grid;gap:.2rem}.heroside b{font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--amber)}.heroside span{color:var(--mute);font-size:.85rem}
+@media(max-width:560px){.heroside ul{grid-template-columns:1fr}}

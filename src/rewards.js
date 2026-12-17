@@ -1,9 +1,9 @@
 // Loyalty (Brewly-style): first name + phone, no app. Points per $ spent, tiered rewards, notification inbox + toasts.
 const MK = 'noirambre.member', NK = 'noirambre.notifs';
 export const TIERS = [
-  { pts: 200, label: 'Free discovery sample', icon: '✦' },
-  { pts: 500, label: '$25 off your order', icon: '◆', value: 25 },
-  { pts: 1000, label: 'Free 50 ml signature bottle', icon: '❖' },
+  { pts: 100, label: 'Free sample set', icon: '✦' },
+  { pts: 250, label: '100 MAD off your order', icon: '◆', value: 100 },
+  { pts: 500, label: 'Free 50 ml bottle (up to 300 MAD)', icon: '❖' },
 ];
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const seedNotifs = () => [
@@ -19,21 +19,21 @@ export const getNotifs = () => notifs;
 export const unread = () => notifs.filter((n) => !n.read).length;
 export const markRead = () => { notifs.forEach((n) => (n.read = true)); save(); };
 export const nextTier = () => TIERS.find((t) => (member?.points || 0) < t.pts) || null;
-export const canRedeem = () => member && member.points >= 500;
-export const pointsFor = (amount) => Math.floor(amount) * (new Date().getDay() % 6 === 0 ? 2 : 1); // double on weekends
+export const canRedeem = () => member && member.points >= 250;
+export const pointsFor = (amount) => Math.floor(amount / 10) * (new Date().getDay() % 6 === 0 ? 2 : 1); // double on weekends
 
 export function notify(title, body) {
   notifs.unshift({ id: Date.now(), t: Date.now(), title, body, read: false }); save(); toast(title, body);
   if ('Notification' in window && Notification.permission === 'granted') try { new Notification(title, { body }); } catch {}
 }
 export function join(name, phone) {
-  member = { name, phone, points: 50, orders: 0, joined: Date.now() };
-  save(); notify('Welcome, ' + name, 'Your rewards card is ready — 50 bonus points added.');
+  member = { name, phone, points: 20, orders: 0, joined: Date.now() };
+  save(); notify('Welcome, ' + name, 'Your rewards card is ready — 20 bonus points added.');
 }
 export function earn(amount, usedRedeem) {
   if (!member) return 0;
   const before = member.points, pts = pointsFor(amount);
-  if (usedRedeem) member.points -= 500;
+  if (usedRedeem) member.points -= 250;
   member.points += pts; member.orders++; save();
   notify(`+${pts} points earned`, `Balance: ${member.points} pts.`);
   TIERS.forEach((t) => { if (before < t.pts && member.points >= t.pts) notify('Reward unlocked 🎉', t.label + ' is now available.'); });
